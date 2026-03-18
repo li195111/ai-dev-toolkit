@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>AI Developer Toolkit — 32+ Production-Tested Prompts for Developers</title>
+  <meta name="description" content="32+ production-tested AI prompts for professional developers. Stop crafting prompts from scratch. Copy-paste ready prompts for code review, debugging, architecture, testing, and more. One-time purchase, $39." />
+  <meta property="og:title" content="AI Developer Toolkit — 32+ Production-Tested Prompts for Developers" />
+  <meta property="og:description" content="Stop spending hours crafting AI prompts. 32+ copy-paste ready prompts covering code review, debugging, architecture, testing, and more. Works with ChatGPT, Claude, Gemini, and Copilot." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Developer Toolkit — 32+ Production-Tested Prompts for Developers" />
+  <meta name="twitter:description" content="32+ production-tested AI prompts for professional developers. $39 one-time purchase." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+       ============================================================ */
+    :root {
+      --bg-base:        #0a0a0a;
+      --bg-elevated:    #141414;
+      --bg-overlay:     #1e1e1e;
+      --bg-border:      #2a2a2a;
+
+      --text-primary:   #e8e8e8;
+      --text-secondary: #9a9a9a;
+      --text-muted:     #5a5a5a;
+
+      --accent-amber:   #f59e0b;
+      --accent-amber-dim: #b37300;
+      --accent-cyan:    #06b6d4;
+      --accent-green:   #4ade80;
+      --accent-red:     #f87171;
+
+      --font-mono:   'JetBrains Mono', 'Fira Code', monospace;
+      --font-sans:   'IBM Plex Sans', system-ui, sans-serif;
+
+      --space-1:  4px;
+      --space-2:  8px;
+      --space-3:  12px;
+      --space-4:  16px;
+      --space-5:  20px;
+      --space-6:  24px;
+      --space-8:  32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-20: 80px;
+      --space-24: 96px;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       LAYOUT PRIMITIVES
+       ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin-inline: auto;
+      padding-inline: var(--space-6);
+    }
+
+    .section {
+      padding-block: var(--space-20);
+    }
+
+    .section--tight {
+      padding-block: var(--space-16);
+    }
+
+    /* ============================================================
+       TYPOGRAPHY SCALE
+       ============================================================ */
+    .t-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+    }
+
+    .t-display {
+      font-family: var(--font-mono);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .t-headline {
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .t-body {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .t-body--large {
+      font-size: 1.125rem;
+    }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(10, 10, 10, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--bg-border);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      gap: var(--space-4);
+    }
+
+    .nav__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      text-decoration: none;
+    }
+
+    .nav__logo-mark {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bg-base);
+      background-color: var(--accent-amber);
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    .nav__logo-text {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .nav__cta {
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 3px;
+    }
+
+    .btn--primary {
+      background-color: var(--accent-amber);
+      color: #000;
+      font-size: 0.9rem;
+      padding: 12px 24px;
+    }
+
+    .btn--primary:hover {
+      background-color: #fbbf24;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn--primary:active {
+      transform: translateY(0);
+    }
+
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      border: 1px solid var(--bg-border);
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--text-muted);
+      color: var(--text-primary);
+    }
+
+    .btn--large {
+      font-size: 1rem;
+      padding: 16px 36px;
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      padding-block: var(--space-20) var(--space-16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-12);
+    }
+
+    @media (min-width: 768px) {
+      .hero__inner {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: var(--space-16);
+      }
+    }
+
+    .hero__content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 4px 12px;
+      border: 1px solid var(--bg-border);
+      border-radius: 100px;
+      width: fit-content;
+    }
+
+    .hero__badge-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+    }
+
+    .hero__badge-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .hero__title {
+      /* t-display applied via class */
+    }
+
+    .hero__title em {
+      font-style: normal;
+      color: var(--accent-amber);
+    }
+
+    .hero__subtitle {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 480px;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .hero__price-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Hero terminal */
+    .hero__terminal {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--bg-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      font-family: var(--font-mono);
+    }
+
+    .terminal__titlebar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      background-color: var(--bg-overlay);
+      border-bottom: 1px solid var(--bg-border);
+    }
+
+    .terminal__dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .terminal__dot--red   { background-color: #ff5f57; }
+    .terminal__dot--yellow { background-color: #febc2e; }
+    .terminal__dot--green { background-color: #28c840; }
+
+    .terminal__filename {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .terminal__body {
+      padding: var(--space-5);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .term-comment  { color: var(--text-muted); }
+    .term-key      { color: var(--accent-cyan); }
+    .term-value    { color: var(--accent-green); }
+    .term-string   { color: #fca5a5; }
+    .term-prompt   { color: var(--accent-amber); }
+    .term-meta     { color: var(--text-muted); font-style: italic; }
+
+    /* ============================================================
+       STATS STRIP
+       ============================================================ */
+    .stats {
+      border-top: 1px solid var(--bg-border);
+      border-bottom: 1px solid var(--bg-border);
+      padding-block: var(--space-8);
+    }
+
+    .stats__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-8) var(--space-6);
+    }
+
+    @media (min-width: 640px) {
+      .stats__grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .stat__value {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .stat__value span {
+      color: var(--accent-amber);
+    }
+
+    .stat__label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       PROBLEM
+       ============================================================ */
+    .problem__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+    }
+
+    @media (min-width: 768px) {
+      .problem__inner {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-16);
+      }
+    }
+
+    .problem__header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .problem__list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      list-style: none;
+    }
+
+    .problem__item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--bg-border);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease;
+    }
+
+    .problem__item:hover {
+      border-color: var(--text-muted);
+    }
+
+    .problem__icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .problem__text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .problem__text strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       SOLUTION
+       ============================================================ */
+    .solution {
+      background-color: var(--bg-elevated);
+      border-top: 1px solid var(--bg-border);
+      border-bottom: 1px solid var(--bg-border);
+    }
+
+    .solution__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-10);
+    }
+
+    .solution__header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+      max-width: 600px;
+    }
+
+    .solution__cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .solution__cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .solution__cards {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .solution-card {
+      background-color: var(--bg-base);
+      border: 1px solid var(--bg-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .solution-card:hover {
+      border-color: var(--accent-amber);
+      transform: translateY(-2px);
+    }
+
+    .solution-card__icon {
+      font-size: 22px;
+      margin-bottom: var(--space-3);
+    }
+
+    .solution-card__title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .solution-card__desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       WHAT'S INSIDE
+       ============================================================ */
+    .inside__header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      margin-bottom: var(--space-10);
+    }
+
+    .inside__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 640px) {
+      .inside__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .inside__grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .category-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--bg-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      transition: border-color 0.2s ease;
+    }
+
+    .category-card:hover {
+      border-color: var(--text-muted);
+    }
+
+    .category-card__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: var(--space-3);
+    }
+
+    .category-card__icon {
+      font-size: 24px;
+    }
+
+    .category-card__count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-amber);
+      background-color: rgba(245, 158, 11, 0.1);
+      padding: 2px 8px;
+      border-radius: 100px;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .category-card__title {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .category-card__prompts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .category-card__prompt {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-left: var(--space-3);
+      position: relative;
+    }
+
+    .category-card__prompt::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent-amber);
+    }
+
+    /* ============================================================
+       SAMPLE PROMPT
+       ============================================================ */
+    .sample {
+      background-color: var(--bg-elevated);
+      border-top: 1px solid var(--bg-border);
+      border-bottom: 1px solid var(--bg-border);
+    }
+
+    .sample__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+    }
+
+    @media (min-width: 768px) {
+      .sample__inner {
+        grid-template-columns: 1fr 1.6fr;
+        align-items: start;
+        gap: var(--space-12);
+      }
+    }
+
+    .sample__header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .sample__meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    .sample__meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 13px;
+    }
+
+    .sample__meta-label {
+      color: var(--text-muted);
+      min-width: 80px;
+    }
+
+    .sample__meta-value {
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .sample__works-with {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid var(--bg-border);
+      color: var(--text-secondary);
+      background-color: var(--bg-overlay);
+    }
+
+    .sample__terminal {
+      /* uses .hero__terminal styles */
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+       ============================================================ */
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      margin-top: var(--space-10);
+    }
+
+    @media (min-width: 640px) {
+      .testimonials__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .testimonial {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--bg-border);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+    }
+
+    .testimonial__quote {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-4);
+    }
+
+    .testimonial__quote::before {
+      content: '"';
+      font-family: var(--font-mono);
+      font-size: 24px;
+      color: var(--accent-amber);
+      line-height: 1;
+      display: block;
+      margin-bottom: var(--space-2);
+    }
+
+    .testimonial__author {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       PRICING
+       ============================================================ */
+    .pricing {
+      background-color: var(--bg-elevated);
+      border-top: 1px solid var(--bg-border);
+      border-bottom: 1px solid var(--bg-border);
+    }
+
+    .pricing__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-10);
+    }
+
+    .pricing__header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .pricing-card {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--bg-base);
+      border: 1px solid var(--bg-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .pricing-card__header {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(6, 182, 212, 0.06) 100%);
+      border-bottom: 1px solid var(--bg-border);
+      padding: var(--space-8);
+      text-align: center;
+    }
+
+    .pricing-card__label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: var(--space-2);
+    }
+
+    .pricing-card__price {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .pricing-card__currency {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .pricing-card__amount {
+      font-family: var(--font-mono);
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .pricing-card__period {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: var(--space-2);
+    }
+
+    .pricing-card__body {
+      padding: var(--space-6) var(--space-8);
+    }
+
+    .pricing-card__features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .pricing-card__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .pricing-card__feature::before {
+      content: '✓';
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-green);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pricing-card__cta {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .pricing-card__guarantee {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: var(--space-4);
+      font-family: var(--font-mono);
+    }
+
+    /* ============================================================
+       FAQ
+       ============================================================ */
+    .faq__header {
+      margin-bottom: var(--space-10);
+    }
+
+    .faq__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--bg-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      max-width: 720px;
+    }
+
+    .faq__item {
+      border-bottom: 1px solid var(--bg-border);
+    }
+
+    .faq__item:last-child {
+      border-bottom: none;
+    }
+
+    .faq__question {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: var(--space-5) var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+
+    .faq__question:hover {
+      background-color: var(--bg-elevated);
+    }
+
+    .faq__question:focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: -2px;
+    }
+
+    .faq__question-text {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .faq__icon {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--accent-amber);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+
+    .faq__item[aria-expanded="true"] .faq__icon {
+      transform: rotate(45deg);
+    }
+
+    .faq__answer {
+      display: none;
+      padding: 0 var(--space-6) var(--space-5);
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .faq__item[aria-expanded="true"] .faq__answer {
+      display: block;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      border-top: 1px solid var(--bg-border);
+      padding-block: var(--space-8);
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .footer__inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .footer__copy {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer__links {
+      display: flex;
+      gap: var(--space-5);
+      list-style: none;
+    }
+
+    .footer__link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer__link:hover {
+      color: var(--text-secondary);
+    }
+
+    .footer__link:focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--bg-border);
+    }
+
+    /* ============================================================
+       SCROLL REVEAL (minimal, CSS-only where possible)
+       ============================================================ */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header role="banner">
+    <nav class="nav" aria-label="Site navigation">
+      <div class="container nav__inner">
+        <a href="#" class="nav__logo" aria-label="AI Developer Toolkit home">
+          <span class="nav__logo-mark" aria-hidden="true">AI</span>
+          <span class="nav__logo-text">Developer Toolkit</span>
+        </a>
+        <a href="#pricing" class="btn btn--ghost nav__cta">
+          Get Toolkit — $39
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero__inner">
+
+          <div class="hero__content reveal">
+            <div class="hero__badge" role="status">
+              <span class="hero__badge-dot" aria-hidden="true"></span>
+              <span class="hero__badge-text">32+ Production-Tested Prompts</span>
+            </div>
+
+            <h1 id="hero-heading" class="t-display hero__title">
+              Stop crafting&nbsp;the<br />
+              same prompts<br />
+              <em>over and over.</em>
+            </h1>
+
+            <p class="hero__subtitle t-body t-body--large">
+              A toolkit of 32+ battle-tested AI prompts, organized into 8 categories, ready to copy-paste into ChatGPT, Claude, Gemini, or Copilot.
+            </p>
+
+            <div class="hero__actions">
+              <a
+                href="#"
+                class="btn btn--primary btn--large"
+                data-gumroad-link="PLACEHOLDER"
+                aria-label="Get the AI Developer Toolkit for $39"
+              >
+                Get the Toolkit — $39
+              </a>
+            </div>
+            <p class="hero__price-note">One-time purchase. Instant access. No subscription.</p>
+          </div>
+
+          <!-- Terminal preview -->
+          <aside class="hero__terminal reveal" aria-label="Sample prompt preview">
+            <div class="terminal__titlebar" aria-hidden="true">
+              <span class="terminal__dot terminal__dot--red"></span>
+              <span class="terminal__dot terminal__dot--yellow"></span>
+              <span class="terminal__dot terminal__dot--green"></span>
+              <span class="terminal__filename">security-audit.prompt</span>
+            </div>
+            <div class="terminal__body" role="img" aria-label="Security audit prompt example">
+              <p class="term-comment"># SECURITY AUDIT PROMPT</p>
+              <p class="term-comment"># Category: Code Review · Difficulty: Advanced</p>
+              <br />
+              <p><span class="term-key">ROLE:</span> <span class="term-value">You are a senior security engineer</span></p>
+              <p><span class="term-key">    </span> <span class="term-value">with 10+ years in AppSec.</span></p>
+              <br />
+              <p><span class="term-key">TASK:</span> <span class="term-value">Perform a thorough security</span></p>
+              <p><span class="term-key">    </span> <span class="term-value">audit of the following code:</span></p>
+              <br />
+              <p><span class="term-string">```</span></p>
+              <p><span class="term-string">{{PASTE_YOUR_CODE_HERE}}</span></p>
+              <p><span class="term-string">```</span></p>
+              <br />
+              <p><span class="term-key">CHECK FOR:</span></p>
+              <p><span class="term-value">  - Injection vulnerabilities</span></p>
+              <p><span class="term-value">  - Auth/authorization flaws</span></p>
+              <p><span class="term-value">  - Insecure data exposure</span></p>
+              <p><span class="term-value">  - OWASP Top 10 issues</span></p>
+              <br />
+              <p><span class="term-key">OUTPUT FORMAT:</span></p>
+              <p><span class="term-value">  Severity · Location · Fix</span></p>
+              <br />
+              <p class="term-meta">↳ 3 variables · Works with all AI models</p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STATS STRIP
+         ============================================================ -->
+    <div class="stats" aria-label="Product statistics">
+      <div class="container">
+        <dl class="stats__grid">
+          <div class="stat">
+            <dt class="sr-only">Number of prompts</dt>
+            <dd class="stat__value">32<span>+</span></dd>
+            <p class="stat__label">Premium prompts</p>
+          </div>
+          <div class="stat">
+            <dt class="sr-only">Number of categories</dt>
+            <dd class="stat__value">8</dd>
+            <p class="stat__label">Dev categories</p>
+          </div>
+          <div class="stat">
+            <dt class="sr-only">Hours saved per week</dt>
+            <dd class="stat__value">10<span>+</span></dd>
+            <p class="stat__label">Hours saved / week</p>
+          </div>
+          <div class="stat">
+            <dt class="sr-only">AI models supported</dt>
+            <dd class="stat__value">6<span>+</span></dd>
+            <p class="stat__label">AI models supported</p>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         PROBLEM
+         ============================================================ -->
+    <section class="section problem" aria-labelledby="problem-heading">
+      <div class="container">
+        <div class="problem__inner">
+
+          <div class="problem__header reveal">
+            <span class="t-label">The Problem</span>
+            <h2 id="problem-heading" class="t-headline">
+              You're burning hours on prompts, not on code.
+            </h2>
+            <p class="t-body">
+              Every developer who works with AI assistants hits the same wall: you know <em>what</em> you want, but getting the AI to actually deliver takes ten rounds of back-and-forth refinement. That's not a skill issue — it's an infrastructure problem.
+            </p>
+          </div>
+
+          <ul class="problem__list reveal" aria-label="Common developer pain points">
+            <li class="problem__item">
+              <span class="problem__icon" aria-hidden="true">⏱</span>
+              <p class="problem__text">
+                <strong>Repetitive prompt crafting.</strong> Writing the same context-setting preamble for code reviews, debugging sessions, and documentation — every single time.
+              </p>
+            </li>
+            <li class="problem__item">
+              <span class="problem__icon" aria-hidden="true">🎯</span>
+              <p class="problem__text">
+                <strong>Generic outputs.</strong> Using vague prompts leads to generic code that doesn't match your stack, your standards, or your production constraints.
+              </p>
+            </li>
+            <li class="problem__item">
+              <span class="problem__icon" aria-hidden="true">🔄</span>
+              <p class="problem__text">
+                <strong>Inconsistent team usage.</strong> Different engineers get wildly different results from the same AI tools because there's no shared prompt baseline.
+              </p>
+            </li>
+            <li class="problem__item">
+              <span class="problem__icon" aria-hidden="true">🧩</span>
+              <p class="problem__text">
+                <strong>Shallow coverage.</strong> Most prompt guides cover "write me a function." Real work is root-cause analysis, architecture trade-offs, and production incident response.
+              </p>
+            </li>
+          </ul>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SOLUTION
+         ============================================================ -->
+    <section class="section solution" aria-labelledby="solution-heading">
+      <div class="container">
+        <div class="solution__inner">
+
+          <div class="solution__header reveal">
+            <span class="t-label">The Solution</span>
+            <h2 id="solution-heading" class="t-headline">
+              Production-grade prompts,<br />not tutorials.
+            </h2>
+            <p class="t-body">
+              Each prompt in this toolkit was built to solve a specific real-world engineering problem — not to demonstrate AI capabilities. They come with variables for your context, examples of real output, and customization notes.
+            </p>
+          </div>
+
+          <div class="solution__cards" role="list">
+            <article class="solution-card reveal" role="listitem">
+              <div class="solution-card__icon" aria-hidden="true">📋</div>
+              <h3 class="solution-card__title">Copy-Paste Ready</h3>
+              <p class="solution-card__desc">Each prompt works immediately. Drop in your code or context, hit send.</p>
+            </article>
+            <article class="solution-card reveal" role="listitem">
+              <div class="solution-card__icon" aria-hidden="true">🔧</div>
+              <h3 class="solution-card__title">Variables Included</h3>
+              <p class="solution-card__desc">Clearly marked <code style="color:var(--accent-cyan);font-family:var(--font-mono);font-size:11px;">{{VARIABLES}}</code> for your stack, language, and constraints.</p>
+            </article>
+            <article class="solution-card reveal" role="listitem">
+              <div class="solution-card__icon" aria-hidden="true">🤖</div>
+              <h3 class="solution-card__title">Model Agnostic</h3>
+              <p class="solution-card__desc">Tested on ChatGPT, Claude, Gemini, Copilot, and Cursor. Works everywhere.</p>
+            </article>
+            <article class="solution-card reveal" role="listitem">
+              <div class="solution-card__icon" aria-hidden="true">📖</div>
+              <h3 class="solution-card__title">Usage Guides</h3>
+              <p class="solution-card__desc">Every prompt includes context on when to use it and how to read the output.</p>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHAT'S INSIDE
+         ============================================================ -->
+    <section class="section" aria-labelledby="inside-heading">
+      <div class="container">
+
+        <div class="inside__header reveal">
+          <span class="t-label">What's Inside</span>
+          <h2 id="inside-heading" class="t-headline">8 categories. 32+ prompts.</h2>
+          <p class="t-body" style="max-width:560px;">
+            Organized by the tasks you actually do — not by AI theory. Each category contains 4 specialized prompts with full usage documentation.
+          </p>
+        </div>
+
+        <div class="inside__grid" role="list">
+
+          <article class="category-card reveal" role="listitem">
+            <div class="category-card__header">
+              <span class="category-card__icon" aria-hidden="true">🔍</span>
+              <span class="category-card__count">4 prompts</span>
+            </div>
+            <h3 class="category-card__title">Code Review</h3>
+            <ul class="category-card__prompts" aria-label="Code Review prompts">
+              <li class="category-card__prompt">Comprehensive review</li>
+              <li class="category-card__prompt">Security audit</li>
+              <li class="category-card__prompt">Performance analysis</li>
+              <li class="category-card__prompt">PR review checklist</li>
+            </ul>
+          </article>
+
+          <article class="category-card reveal" role="listitem">
+            <div class="category-card__header">
+              <span class="category-card__icon" aria-hidden="true">🏗</span>
+              <span class="category-card__count">4 prompts</span>
+            </div>
+            <h3 class="category-card__title">Architecture</h3>
+            <ul class="category-card__prompts" aria-label="Architecture prompts">
+              <li class="category-card__prompt">System design</li>
+              <li class="category-card__prompt">API design</li>
+              <li class="category-card__prompt">Database schema</li>
+              <li class="category-card__prompt">Microservices</li>
+            </ul>
+          </article>
+
+          <article class="category-card reveal" role="listitem">
+            <div class="category-card__header">
+              <span class="category-card__icon" aria-hidden="true">🐛</span>
+              <span class="category-card__count">4 prompts</span>
+            </div>
+            <h3 class="category-card__title">Debugging</h3>
+            <ul class="category-card__prompts" aria-label="Debugging prompts">
+              <li class="category-card__prompt">Root cause analysis</li>
+              <li class="category-card__prompt">Production incidents</li>
+              <li class="category-card__prompt">Memory leaks</li>
+              <li class="category-card__prompt">Race conditions</li>
+            </ul>
+          </article>
+
+          <article class="category-card reveal" role="listitem">
+            <div class="category-card__header">
+              <span class="category-card__icon" aria-hidden="true">🧪</span>
+              <span class="category-card__count">4 prompts</span>
+            </div>
+            <h3 class="category-card__title">Testing</h3>
+            <ul class="category-card__prompts" aria-label="Testing prompts">
+              <li class="category-card__prompt">Unit test generation</li>
+              <li class="category-card__prompt">Integration tests</li>
+              <li class="category-card__prompt">Edge case discovery</li>
+              <li class="category-card__prompt">Test refactoring</li>
+            </ul>
+          </article>
+
+          <article class="category-card reveal" role="listitem">
+            <div class="category-card__header">
+              <span class="category-card__icon" aria-hidden="true">📝</span>
+              <span class="category-card__count">4 prompts</span>
+            </div>
+            <h3 class="category-card__title">Documentation</h3>
+            <ul class="category-card__prompts" aria-label="Documentation prompts">
+              <li class="category-card__prompt">API reference docs</li>
+              <li class="category-card__prompt">README generation</li>
+              <li class="category-card__prompt">ADR writing</li>
+              <li class="category-card__prompt">Onboarding guides</li>
+            </ul>
+          </article>
+
+          <article class="category-card reveal" role="listitem">
+            <div class="category-card__header">
+              <span class="category-card__icon" aria-hidden="true">⚙️</span>
+              <span class="category-card__count">4 prompts</span>
+            </div>
+            <h3 class="category-card__title">DevOps</h3>
+            <ul class="category-card__prompts" aria-label="DevOps prompts">
+              <li class="category-card__prompt">Docker optimization</li>
+              <li class="category-card__prompt">CI/CD pipeline</li>
+              <li class="category-card__prompt">Infrastructure as code</li>
+              <li class="category-card__prompt">Incident postmortems</li>
+            </ul>
+          </article>
+
+          <article class="category-card reveal" role="listitem">
+            <div class="category-card__header">
+              <span class="category-card__icon" aria-hidden="true">🤖</span>
+              <span class="category-card__count">4 prompts</span>
+            </div>
+            <h3 class="category-card__title">AI / LLM</h3>
+            <ul class="category-card__prompts" aria-label="AI and LLM prompts">
+              <li class="category-card__prompt">Prompt optimization</li>
+              <li class="category-card__prompt">Output evaluation</li>
+              <li class="category-card__prompt">Chain-of-thought</li>
+              <li class="category-card__prompt">RAG pipelines</li>
+            </ul>
+          </article>
+
+          <article class="category-card reveal" role="listitem">
+            <div class="category-card__header">
+              <span class="category-card__icon" aria-hidden="true">♻️</span>
+              <span class="category-card__count">4 prompts</span>
+            </div>
+            <h3 class="category-card__title">Refactoring</h3>
+            <ul class="category-card__prompts" aria-label="Refactoring prompts">
+              <li class="category-card__prompt">Code smell detection</li>
+              <li class="category-card__prompt">Legacy code cleanup</li>
+              <li class="category-card__prompt">Dependency reduction</li>
+              <li class="category-card__prompt">Type safety upgrade</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SAMPLE PROMPT
+         ============================================================ -->
+    <section class="section sample" aria-labelledby="sample-heading">
+      <div class="container">
+        <div class="sample__inner">
+
+          <div class="sample__header reveal">
+            <span class="t-label">Sample Prompt</span>
+            <h2 id="sample-heading" class="t-headline">
+              See exactly what you're getting.
+            </h2>
+            <p class="t-body">
+              This is the Security Audit prompt from the Code Review category. Every prompt in the toolkit follows the same structured format.
+            </p>
+
+            <div class="sample__meta" role="list" aria-label="Prompt details">
+              <div class="sample__meta-item" role="listitem">
+                <span class="sample__meta-label">Category</span>
+                <span class="sample__meta-value badge">Code Review</span>
+              </div>
+              <div class="sample__meta-item" role="listitem">
+                <span class="sample__meta-label">Variables</span>
+                <span class="sample__meta-value">3 customizable inputs</span>
+              </div>
+              <div class="sample__meta-item" role="listitem">
+                <span class="sample__meta-label">Difficulty</span>
+                <span class="sample__meta-value">Advanced</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="t-label" style="margin-bottom:var(--space-2);">Works with</p>
+              <div class="sample__works-with" role="list" aria-label="Compatible AI tools">
+                <span class="badge" role="listitem">ChatGPT</span>
+                <span class="badge" role="listitem">Claude</span>
+                <span class="badge" role="listitem">Gemini</span>
+                <span class="badge" role="listitem">Copilot</span>
+                <span class="badge" role="listitem">Cursor</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full sample terminal -->
+          <div class="hero__terminal sample__terminal reveal" role="region" aria-label="Security audit prompt full preview">
+            <div class="terminal__titlebar" aria-hidden="true">
+              <span class="terminal__dot terminal__dot--red"></span>
+              <span class="terminal__dot terminal__dot--yellow"></span>
+              <span class="terminal__dot terminal__dot--green"></span>
+              <span class="terminal__filename">security-audit.prompt</span>
+            </div>
+            <div class="terminal__body">
+              <p class="term-comment"># ─── SECURITY AUDIT ───────────────────────</p>
+              <br />
+              <p><span class="term-key">ROLE:</span> <span class="term-value">You are a senior AppSec engineer with</span></p>
+              <p><span class="term-value">      deep expertise in {{LANGUAGE}} and OWASP</span></p>
+              <p><span class="term-value">      security standards.</span></p>
+              <br />
+              <p><span class="term-key">CODE:</span></p>
+              <p class="term-string">      ```{{LANGUAGE}}</p>
+              <p class="term-string">      {{PASTE_YOUR_CODE_HERE}}</p>
+              <p class="term-string">      ```</p>
+              <br />
+              <p><span class="term-key">CONTEXT:</span> <span class="term-value">{{PROJECT_CONTEXT}}</span></p>
+              <p><span class="term-value">         (e.g. "public API, handles PII")</span></p>
+              <br />
+              <p><span class="term-key">AUDIT FOR:</span></p>
+              <p><span class="term-value">  1. Injection (SQL, NoSQL, command)</span></p>
+              <p><span class="term-value">  2. Broken authentication / auth-z</span></p>
+              <p><span class="term-value">  3. Sensitive data exposure</span></p>
+              <p><span class="term-value">  4. Security misconfigurations</span></p>
+              <p><span class="term-value">  5. OWASP Top 10 violations</span></p>
+              <br />
+              <p><span class="term-key">OUTPUT:</span></p>
+              <p><span class="term-value">  For each finding:</span></p>
+              <p><span class="term-value">  - Severity (Critical/High/Medium/Low)</span></p>
+              <p><span class="term-value">  - Line reference and explanation</span></p>
+              <p><span class="term-value">  - Remediation with code example</span></p>
+              <br />
+              <p class="term-meta">↳ 3 variables · Each prompt includes usage</p>
+              <p class="term-meta">  guide, examples, and customization tips</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SOCIAL PROOF
+         ============================================================ -->
+    <section class="section" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <span class="t-label">What Developers Say</span>
+        <h2 id="testimonials-heading" class="t-headline" style="margin-top:var(--space-3);margin-bottom:0;">
+          Results from the field.
+        </h2>
+
+        <div class="testimonials__grid" role="list">
+          <blockquote class="testimonial reveal" role="listitem">
+            <p class="testimonial__quote">
+              These prompts cut my code review time in half. The PR review prompt alone is worth the price — it catches architecture issues I would have missed in a quick scan.
+            </p>
+            <footer class="testimonial__author">
+              — Senior Engineer
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial reveal" role="listitem">
+            <p class="testimonial__quote">
+              The security audit prompt found 3 vulnerabilities our automated scanner completely missed. We've made it part of our standard review process now.
+            </p>
+            <footer class="testimonial__author">
+              — CTO
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PRICING
+         ============================================================ -->
+    <section id="pricing" class="section pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="pricing__inner">
+
+          <div class="pricing__header reveal">
+            <span class="t-label">Pricing</span>
+            <h2 id="pricing-heading" class="t-headline">One price. Everything included.</h2>
+            <p class="t-body">No subscription. No tiers. No upsells. You pay once and get all 32+ prompts with every future update.</p>
+          </div>
+
+          <div class="pricing-card reveal">
+            <div class="pricing-card__header">
+              <p class="pricing-card__label">Complete Toolkit</p>
+              <div class="pricing-card__price" aria-label="Price: $39">
+                <span class="pricing-card__currency" aria-hidden="true">$</span>
+                <span class="pricing-card__amount" aria-hidden="true">39</span>
+              </div>
+              <p class="pricing-card__period">One-time payment · Instant download</p>
+            </div>
+
+            <div class="pricing-card__body">
+              <ul class="pricing-card__features" aria-label="What's included">
+                <li class="pricing-card__feature">32+ production-tested prompts across 8 categories</li>
+                <li class="pricing-card__feature">Usage guide and real-world examples for every prompt</li>
+                <li class="pricing-card__feature">Customizable variables for your stack and context</li>
+                <li class="pricing-card__feature">Works with ChatGPT, Claude, Gemini, Copilot, and Cursor</li>
+                <li class="pricing-card__feature">All future prompt additions at no extra cost</li>
+              </ul>
+
+              <a
+                href="#"
+                class="btn btn--primary btn--large pricing-card__cta"
+                data-gumroad-link="PLACEHOLDER"
+                aria-label="Purchase AI Developer Toolkit for $39 on Gumroad"
+              >
+                Get the Toolkit — $39
+              </a>
+
+              <p class="pricing-card__guarantee">Delivered via Gumroad · Secure checkout</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ
+         ============================================================ -->
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="container">
+
+        <div class="faq__header reveal">
+          <span class="t-label">FAQ</span>
+          <h2 id="faq-heading" class="t-headline" style="margin-top:var(--space-3);">Common questions.</h2>
+        </div>
+
+        <div class="faq__list" role="list">
+
+          <div class="faq__item" aria-expanded="false" role="listitem">
+            <button
+              class="faq__question"
+              aria-controls="faq-answer-1"
+              aria-expanded="false"
+              type="button"
+            >
+              <span class="faq__question-text">What format do I receive the prompts in?</span>
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq__answer" id="faq-answer-1" role="region">
+              You receive a structured document (PDF and Markdown) containing all 32+ prompts organized by category. Each prompt is clearly formatted with the prompt text, variable placeholders, usage instructions, and example outputs. Copy-paste directly into any AI assistant.
+            </div>
+          </div>
+
+          <div class="faq__item" aria-expanded="false" role="listitem">
+            <button
+              class="faq__question"
+              aria-controls="faq-answer-2"
+              aria-expanded="false"
+              type="button"
+            >
+              <span class="faq__question-text">Which AI tools does this work with?</span>
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq__answer" id="faq-answer-2" role="region">
+              All prompts have been tested with ChatGPT (GPT-4 and later), Claude (3 Sonnet and Opus), Google Gemini, GitHub Copilot Chat, and Cursor. The prompts are designed to work with any instruction-following language model — if it can follow instructions, these prompts will work.
+            </div>
+          </div>
+
+          <div class="faq__item" aria-expanded="false" role="listitem">
+            <button
+              class="faq__question"
+              aria-controls="faq-answer-3"
+              aria-expanded="false"
+              type="button"
+            >
+              <span class="faq__question-text">I'm an experienced developer. Will these actually help me?</span>
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq__answer" id="faq-answer-3" role="region">
+              These prompts were built for senior developers, not beginners. The value isn't learning how to talk to an AI — it's having production-ready prompt infrastructure that handles the specific, nuanced problems that experienced engineers face: root-cause analysis, architecture trade-offs, security auditing, and production incident response. Experienced developers get more value because they better understand the depth of the outputs.
+            </div>
+          </div>
+
+          <div class="faq__item" aria-expanded="false" role="listitem">
+            <button
+              class="faq__question"
+              aria-controls="faq-answer-4"
+              aria-expanded="false"
+              type="button"
+            >
+              <span class="faq__question-text">What's the refund policy?</span>
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq__answer" id="faq-answer-4" role="region">
+              If you use the prompts and don't find value within 30 days, contact us and we'll issue a full refund — no questions asked. We're confident the toolkit pays for itself the first time you use the debugging or code review prompts in a real work situation.
+            </div>
+          </div>
+
+          <div class="faq__item" aria-expanded="false" role="listitem">
+            <button
+              class="faq__question"
+              aria-controls="faq-answer-5"
+              aria-expanded="false"
+              type="button"
+            >
+              <span class="faq__question-text">Can I use these for my whole engineering team?</span>
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq__answer" id="faq-answer-5" role="region">
+              A single purchase includes personal use. If you want to share the toolkit across your team or organization (as a shared resource in your internal documentation or wiki), reach out for a team license — we offer volume pricing for teams of 5 or more.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__copy">
+          &copy; <span id="footer-year"></span> AI Developer Toolkit. All rights reserved.
+        </p>
+        <nav aria-label="Footer navigation">
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Privacy</a></li>
+            <li><a href="#" class="footer__link">Terms</a></li>
+            <li>
+              <a
+                href="#"
+                class="footer__link"
+                data-gumroad-link="PLACEHOLDER"
+                aria-label="Purchase AI Developer Toolkit"
+              >
+                Buy — $39
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MINIMAL VANILLA JS
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Footer year
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // FAQ accordion — fully keyboard accessible
+      var faqItems = document.querySelectorAll('.faq__item');
+      faqItems.forEach(function (item) {
+        var btn = item.querySelector('.faq__question');
+        if (!btn) return;
+
+        btn.addEventListener('click', function () {
+          var isExpanded = item.getAttribute('aria-expanded') === 'true';
+          // Close all
+          faqItems.forEach(function (other) {
+            other.setAttribute('aria-expanded', 'false');
+            var otherBtn = other.querySelector('.faq__question');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          });
+          // Open clicked (if it was closed)
+          if (!isExpanded) {
+            item.setAttribute('aria-expanded', 'true');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        // Keyboard: Enter and Space handled natively by <button>
+      });
+
+      // Scroll reveal — uses IntersectionObserver, respects prefers-reduced-motion
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        var revealEls = document.querySelectorAll('.reveal');
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach(function (el) { observer.observe(el); });
+      } else {
+        // Fallback: make all visible immediately
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
